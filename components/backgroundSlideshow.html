@@ -1,0 +1,48 @@
+<div class="background-slideshow">
+  <img src="images/fabio-ardizzoni-6tN1McdcHj0-unsplash.jpg" class="slide active" />
+  <img src="images/wilmer-martinez-SQxcZIIZHV8-unsplash.jpg" class="slide" />
+  <img src="images/joecalih-dGUXKJZGDSg-unsplash.jpg" class="slide" />
+  <img src="images/surya-prasad-Awnib4OXGsI-unsplash.jpg" class="slide" />
+</div>
+
+<style>
+.background-slideshow {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+.background-slideshow .slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+  z-index: -1;
+}
+.background-slideshow .slide.active {
+  opacity: 1;
+  z-index: 0;
+}
+</style>
+
+<script>
+const slides = document.querySelectorAll('.background-slideshow .slide');
+let currentSlide = 0;
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === index);
+  });
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % slides.length;
+  showSlide(currentSlide);
+}
+
+setInterval(nextSlide, 8000);
+</script>
